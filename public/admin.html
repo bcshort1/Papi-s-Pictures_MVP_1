@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Papi's Pictures</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Raleway:wght@300;400;600;700&display=swap">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <header class="admin-header">
+            <h1>Papi's Pictures — Admin</h1>
+            <div class="user-info">
+                <span>Logged in as <strong id="username">…</strong></span>
+                <button class="secondary" id="logoutBtn">Log out</button>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <!-- Add / Edit form -->
+            <section class="panel">
+                <h2 id="formTitle">Add Product</h2>
+                <form class="product-form" id="productForm">
+                    <input type="hidden" id="editId" value="">
+
+                    <div>
+                        <label for="name">Name *</label>
+                        <input id="name" name="name" type="text" required>
+                    </div>
+
+                    <div class="field-row">
+                        <div>
+                            <label for="category">Category</label>
+                            <input id="category" name="category" type="text" placeholder="Print, Video, Service…">
+                        </div>
+                        <div>
+                            <label for="price">Price (USD)</label>
+                            <input id="price" name="price" type="number" min="0" step="0.01" value="0">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description"></textarea>
+                    </div>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="inStock" checked>
+                        <span>In stock</span>
+                    </label>
+
+                    <div id="formStatus" class="form-status"></div>
+
+                    <div class="actions">
+                        <button type="submit" id="saveBtn">Add Product</button>
+                        <button type="button" class="secondary" id="cancelBtn" style="display:none;">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Product list -->
+            <section class="panel">
+                <div class="products-toolbar">
+                    <h2>Products</h2>
+                    <span class="count" id="productCount">0 products</span>
+                </div>
+                <div class="products-grid" id="productsGrid">
+                    <div class="empty-state">Loading…</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "papis-pictures-mvp",
+  "version": "1.0.0",
+  "description": "Admin panel MVP for Papi's Pictures (Assignment 4).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mongodb": "^6.12.0"
+  }
+}

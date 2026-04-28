@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Papi's Pictures Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Raleway:wght@300;400;600;700&display=swap">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="login-page">
+    <div class="login-card">
+        <h1>Papi's Pictures</h1>
+        <p class="subtitle">Admin Panel Login</p>
+        <form id="loginForm">
+            <div>
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" autocomplete="username" required>
+            </div>
+            <div>
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <div id="error" class="error" role="alert"></div>
+            <button type="submit">Sign In</button>
+        </form>
+        <p class="hint">Default seeded login: <strong>admin</strong> / <strong>admin123</strong></p>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function (event) {
+            event.preventDefault();
+            var errorEl = document.getElementById('error');
+            errorEl.textContent = '';
+            var username = document.getElementById('username').value;
+            var password = document.getElementById('password').value;
+            try {
+                var response = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: username, password: password })
+                });
+                var data = await response.json();
+                if (response.ok && data.success) {
+                    window.location.href = '/admin';
+                } else {
+                    errorEl.textContent = data.error || 'Login failed.';
+                }
+            } catch (err) {
+                errorEl.textContent = 'Unable to reach the server.';
+            }
+        });
+    </script>
+</body>
+</html>
