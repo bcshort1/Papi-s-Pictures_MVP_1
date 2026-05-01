@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Login page; POSTs credentials to /login and redirects to /admin on success. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -13,6 +14,7 @@
     <div class="login-card">
         <h1>Papi's Pictures</h1>
         <p class="subtitle">Admin Panel Login</p>
+        <!-- autocomplete attributes let password managers fill the form correctly. -->
         <form id="loginForm">
             <div>
                 <label for="username">Username</label>
@@ -22,19 +24,23 @@
                 <label for="password">Password</label>
                 <input id="password" name="password" type="password" autocomplete="current-password" required>
             </div>
+            <!-- Server's generic "Invalid username or password" lands here on a failed attempt. -->
             <div id="error" class="error" role="alert"></div>
             <button type="submit">Sign In</button>
         </form>
     </div>
 
+    <!-- Tiny inline submit handler; full admin client lives in /admin.js. -->
     <script>
         document.getElementById('loginForm').addEventListener('submit', async function (event) {
             event.preventDefault();
             var errorEl = document.getElementById('error');
+            //Clear any previous error before a fresh attempt.
             errorEl.textContent = '';
             var username = document.getElementById('username').value;
             var password = document.getElementById('password').value;
             try {
+                //POST as JSON; the server sets the session cookie on a successful response.
                 var response = await fetch('/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -42,11 +48,13 @@
                 });
                 var data = await response.json();
                 if (response.ok && data.success) {
+                    //Hard redirect so the browser picks up the new session cookie cleanly.
                     window.location.href = '/admin';
                 } else {
                     errorEl.textContent = data.error || 'Login failed.';
                 }
             } catch (err) {
+                //Network failure (server down, offline, etc.) - surface a friendly message.
                 errorEl.textContent = 'Unable to reach the server.';
             }
         });
